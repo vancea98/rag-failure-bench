@@ -1,0 +1,500 @@
+{
+  "n_articles": 10,
+  "seed": 42,
+  "articles": [
+    "Economic_inequality",
+    "European_Union_law",
+    "Fresno,_California",
+    "Harvard_University",
+    "Huguenot",
+    "Imperialism",
+    "Intergovernmental_Panel_on_Climate_Change",
+    "Pharmacy",
+    "Scottish_Parliament",
+    "Yuan_dynasty"
+  ],
+  "questions": [
+    {
+      "qid": "5ad02f4977cf76001a686d72",
+      "question": "The second item of business on Wednesdays is usually what?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 13,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5725ce4d38643c19005acd4f",
+      "question": "What does the name Fresno mean in Spanish?",
+      "article_title": "Fresno,_California",
+      "paragraph_index": 0,
+      "is_impossible": false,
+      "gold_answer": "ash tree",
+      "alt_answers": [
+        "ash tree",
+        "ash tree",
+        "ash tree"
+      ]
+    },
+    {
+      "qid": "5ad24b60d7d075001a428be6",
+      "question": "What nationality was Louis XIII originally?",
+      "article_title": "Huguenot",
+      "paragraph_index": 10,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "571097baa58dae1900cd6a9b",
+      "question": "What church in Virginia is maintained by Huguenots as a historic shrine?",
+      "article_title": "Huguenot",
+      "paragraph_index": 22,
+      "is_impossible": false,
+      "gold_answer": "Manakin Episcopal Church",
+      "alt_answers": [
+        "Manakin Episcopal Church",
+        "Manakin Episcopal Church",
+        "Manakin Episcopal Church"
+      ]
+    },
+    {
+      "qid": "572a0c541d046914007796f7",
+      "question": "What is Thomas B. Edsall's profession?",
+      "article_title": "Economic_inequality",
+      "paragraph_index": 26,
+      "is_impossible": false,
+      "gold_answer": "journalist",
+      "alt_answers": [
+        "journalist",
+        "journalist",
+        "journalist"
+      ]
+    },
+    {
+      "qid": "57308cf88ab72b1400f9c578",
+      "question": "Which book by Edward Said portrayed the east as being the \"others?\"",
+      "article_title": "Imperialism",
+      "paragraph_index": 8,
+      "is_impossible": false,
+      "gold_answer": "Orientalism",
+      "alt_answers": [
+        "Orientalism",
+        "Orientalism",
+        "Orientalism",
+        "Orientalism",
+        "Orientalism"
+      ]
+    },
+    {
+      "qid": "5729f24baf94a219006aa6e1",
+      "question": "What do redistribution mechanisms lead to?",
+      "article_title": "Economic_inequality",
+      "paragraph_index": 15,
+      "is_impossible": false,
+      "gold_answer": "lower levels of inequality",
+      "alt_answers": [
+        "lower levels of inequality",
+        "lower levels of inequality",
+        "lower levels of inequality"
+      ]
+    },
+    {
+      "qid": "5ad11097645df0001a2d0be0",
+      "question": "How did the principle treaties that form the Canadian Union begin?",
+      "article_title": "European_Union_law",
+      "paragraph_index": 4,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "572fd8efb2c2fd14005684fd",
+      "question": "Why do the island archipelagos comprise a smaller number of electors?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 33,
+      "is_impossible": false,
+      "gold_answer": "dispersed population and distance",
+      "alt_answers": [
+        "dispersed population and distance",
+        "dispersed population and distance",
+        "their dispersed population and distance from the Scottish Parliament in Edinburgh"
+      ]
+    },
+    {
+      "qid": "5726ed6cf1498d1400e8f010",
+      "question": "What do most online pharmacies do?",
+      "article_title": "Pharmacy",
+      "paragraph_index": 15,
+      "is_impossible": false,
+      "gold_answer": "sell prescription drugs and require a valid prescription",
+      "alt_answers": [
+        "sell prescription drugs and require a valid prescription",
+        "sell prescription drugs",
+        "sell prescription drugs and require a valid prescription"
+      ]
+    },
+    {
+      "qid": "57107d73b654c5140001f91f",
+      "question": "Which French kind issued this declaration?",
+      "article_title": "Huguenot",
+      "paragraph_index": 8,
+      "is_impossible": false,
+      "gold_answer": "Louis XIV",
+      "alt_answers": [
+        "Louis XIV",
+        "Louis XIV",
+        "Louis XIV"
+      ]
+    },
+    {
+      "qid": "5727d3843acd2414000ded6b",
+      "question": "What criticism in NY times article that impacts the quality of Education at Harvard?",
+      "article_title": "Harvard_University",
+      "paragraph_index": 17,
+      "is_impossible": false,
+      "gold_answer": "reliance on teaching fellows",
+      "alt_answers": [
+        "reliance on teaching fellows",
+        "reliance on teaching fellows",
+        "reliance on teaching fellows"
+      ]
+    },
+    {
+      "qid": "572fc659b2c2fd1400568447",
+      "question": "When is the Members Debate held?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 17,
+      "is_impossible": false,
+      "gold_answer": "Immediately after Decision Time",
+      "alt_answers": [
+        "Immediately after Decision Time",
+        "Immediately after Decision Time",
+        "Immediately after Decision Time"
+      ]
+    },
+    {
+      "qid": "572885c44b864d1900164a79",
+      "question": "Who governed the Central Region in the Yuan?",
+      "article_title": "Yuan_dynasty",
+      "paragraph_index": 46,
+      "is_impossible": false,
+      "gold_answer": "the Central Secretariat",
+      "alt_answers": [
+        "the Central Secretariat",
+        "Central Secretariat",
+        "the Central Secretariat"
+      ]
+    },
+    {
+      "qid": "572a0bafaf94a219006aa768",
+      "question": "What the marginal utility of wealth per income per person do as that person becomes richer?",
+      "article_title": "Economic_inequality",
+      "paragraph_index": 25,
+      "is_impossible": false,
+      "gold_answer": "decreases",
+      "alt_answers": [
+        "decreases",
+        "decreases",
+        "decreases"
+      ]
+    },
+    {
+      "qid": "5a7b34fa21c2de001afe9dc7",
+      "question": "How large was Woodward's estate in total?",
+      "article_title": "Fresno,_California",
+      "paragraph_index": 17,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5ad25aa1d7d075001a428e40",
+      "question": "In what year was Jean Ribault born?",
+      "article_title": "Huguenot",
+      "paragraph_index": 26,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5a82237d31013a001a335244",
+      "question": "How many people were at a Harvard sponsored regatta in 1875?",
+      "article_title": "Harvard_University",
+      "paragraph_index": 13,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "57264e455951b619008f6f66",
+      "question": "Did the European Court of Justice rule the defendant in the case of Commission v. Edith Cresson broke any laws?",
+      "article_title": "European_Union_law",
+      "paragraph_index": 7,
+      "is_impossible": false,
+      "gold_answer": "did in fact not break any law",
+      "alt_answers": [
+        "did in fact not break any law",
+        "not",
+        "not",
+        "not"
+      ]
+    },
+    {
+      "qid": "572882242ca10214002da424",
+      "question": "When was the Imperial Library Directorate established?",
+      "article_title": "Yuan_dynasty",
+      "paragraph_index": 38,
+      "is_impossible": false,
+      "gold_answer": "1273",
+      "alt_answers": [
+        "1273",
+        "1273",
+        "In 1273"
+      ]
+    },
+    {
+      "qid": "5710f4b8b654c5140001fa49",
+      "question": "In what year was the agreement to allow the Saarland settlement reached?",
+      "article_title": "Huguenot",
+      "paragraph_index": 32,
+      "is_impossible": false,
+      "gold_answer": "1604",
+      "alt_answers": [
+        "1604",
+        "1604",
+        "1604"
+      ]
+    },
+    {
+      "qid": "573062662461fd1900a9cdf8",
+      "question": "colonial rule would be considered what type of imperialism?",
+      "article_title": "Imperialism",
+      "paragraph_index": 1,
+      "is_impossible": false,
+      "gold_answer": "\"Formal imperialism\"",
+      "alt_answers": [
+        "\"Formal imperialism\"",
+        "formal",
+        "\"Formal imperialism",
+        "Formal imperialism",
+        "Formal"
+      ]
+    },
+    {
+      "qid": "5ad03cd377cf76001a686ec4",
+      "question": "Unreserved matters are subjects who are where?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 24,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5727e6cbff5b5019007d97f0",
+      "question": "In order to be considered in the top percentile, a person would need to amass how much money each year?",
+      "article_title": "Economic_inequality",
+      "paragraph_index": 0,
+      "is_impossible": false,
+      "gold_answer": "$759,900",
+      "alt_answers": [
+        "$759,900",
+        "$759,900",
+        "$759,900"
+      ]
+    },
+    {
+      "qid": "5730a4d02461fd1900a9cf29",
+      "question": "When did France take control of Algeria?",
+      "article_title": "Imperialism",
+      "paragraph_index": 23,
+      "is_impossible": false,
+      "gold_answer": "1830",
+      "alt_answers": [
+        "1830",
+        "1830",
+        "1830",
+        "1830",
+        "1830"
+      ]
+    },
+    {
+      "qid": "572fc41f947a6a140053cc82",
+      "question": "What does the Presiding Officer try to achieve a balance of between speakers?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 14,
+      "is_impossible": false,
+      "gold_answer": "different viewpoints",
+      "alt_answers": [
+        "different viewpoints",
+        "different viewpoints and political parties",
+        "a balance between different viewpoints and political parties"
+      ]
+    },
+    {
+      "qid": "57309ef18ab72b1400f9c603",
+      "question": "Hobson argued that imperialism was an international what?",
+      "article_title": "Imperialism",
+      "paragraph_index": 19,
+      "is_impossible": false,
+      "gold_answer": "disease",
+      "alt_answers": [
+        "disease",
+        "disease",
+        "disease",
+        "disease",
+        "disease"
+      ]
+    },
+    {
+      "qid": "5727de862ca10214002d9860",
+      "question": "What UN secretary went to Harvard?",
+      "article_title": "Harvard_University",
+      "paragraph_index": 27,
+      "is_impossible": false,
+      "gold_answer": "General Ban Ki-moon",
+      "alt_answers": [
+        "General Ban Ki-moon",
+        "Ban Ki-moon",
+        "Ban Ki-moon"
+      ]
+    },
+    {
+      "qid": "57293d6d1d046914007791ba",
+      "question": "Who assembles the authors' contributions?",
+      "article_title": "Intergovernmental_Panel_on_Climate_Change",
+      "paragraph_index": 5,
+      "is_impossible": false,
+      "gold_answer": "The coordinating lead authors",
+      "alt_answers": [
+        "The coordinating lead authors",
+        "coordinating lead authors",
+        "coordinating lead authors"
+      ]
+    },
+    {
+      "qid": "5ad14f5a645df0001a2d1714",
+      "question": "What did Article 66 not make provisions for?",
+      "article_title": "European_Union_law",
+      "paragraph_index": 27,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5ad26586d7d075001a4291b6",
+      "question": "In what state was the Cuckoo Tavern?",
+      "article_title": "Huguenot",
+      "paragraph_index": 22,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5726a34bf1498d1400e8e5a1",
+      "question": "What entity enforces the Charter of Fundamental Rights of the European Union?",
+      "article_title": "European_Union_law",
+      "paragraph_index": 23,
+      "is_impossible": false,
+      "gold_answer": "European Court of Justice",
+      "alt_answers": [
+        "European Court of Justice",
+        "European Court of Justice",
+        "the European Court of Justice"
+      ]
+    },
+    {
+      "qid": "5730b255396df919000962b4",
+      "question": "Who had established the Russian empire to its former glory prior to 1921?",
+      "article_title": "Imperialism",
+      "paragraph_index": 30,
+      "is_impossible": false,
+      "gold_answer": "Bolshevik leaders",
+      "alt_answers": [
+        "Bolshevik leaders",
+        "Bolshevik leaders",
+        "Bolshevik leaders",
+        "Bolshevik leaders"
+      ]
+    },
+    {
+      "qid": "572885023acd2414000dfa83",
+      "question": "Which part of China had people ranked higher in the class system?",
+      "article_title": "Yuan_dynasty",
+      "paragraph_index": 44,
+      "is_impossible": false,
+      "gold_answer": "Northern",
+      "alt_answers": [
+        "Northern",
+        "Northern Chinese",
+        "Northern"
+      ]
+    },
+    {
+      "qid": "5a3e3907378766001a002500",
+      "question": "Which reports follow a different procedure than the assessment reports?",
+      "article_title": "Intergovernmental_Panel_on_Climate_Change",
+      "paragraph_index": 9,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "572885023acd2414000dfa85",
+      "question": "Why were Southern Chinese ranked lower?",
+      "article_title": "Yuan_dynasty",
+      "paragraph_index": 44,
+      "is_impossible": false,
+      "gold_answer": "southern China withstood and fought to the last",
+      "alt_answers": [
+        "southern China withstood and fought to the last",
+        "because southern China withstood and fought to the last before caving in",
+        "withstood and fought to the last"
+      ]
+    },
+    {
+      "qid": "57107a3ea58dae1900cd69e0",
+      "question": "When did the Huguenots secure the right to own land in the Baronies?",
+      "article_title": "Huguenot",
+      "paragraph_index": 6,
+      "is_impossible": false,
+      "gold_answer": "1697",
+      "alt_answers": [
+        "1697",
+        "1697",
+        "1697"
+      ]
+    },
+    {
+      "qid": "5ad271c2d7d075001a429474",
+      "question": "How many Huguenot settled in the Baden territory of Germany?",
+      "article_title": "Huguenot",
+      "paragraph_index": 42,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "5ad02de677cf76001a686d20",
+      "question": "What was presented to the Scottish Parliament by the Queen in 1989?",
+      "article_title": "Scottish_Parliament",
+      "paragraph_index": 11,
+      "is_impossible": true,
+      "gold_answer": null,
+      "alt_answers": []
+    },
+    {
+      "qid": "572881d34b864d1900164a5a",
+      "question": "What was huihui?",
+      "article_title": "Yuan_dynasty",
+      "paragraph_index": 37,
+      "is_impossible": false,
+      "gold_answer": "Muslim medicine",
+      "alt_answers": [
+        "Muslim medicine",
+        "Muslim medicine",
+        "Muslim medicine"
+      ]
+    }
+  ]
+}

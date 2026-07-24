@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RAG Failure-Mode Benchmark Report</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #0f1117; --fg: #e6e6e6; --card: #1a1d27; --accent: #6ea8fe; --border: #2b2f3a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f7f9; --fg: #1a1a1a; --card: #ffffff; --accent: #2f5fd1; --border: #e1e1e6; }
+  }
+  body { background: var(--bg); color: var(--fg); font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+          margin: 0; padding: 2rem; line-height: 1.5; }
+  h1 { margin-bottom: 0.2rem; }
+  .subtitle { color: #888; margin-top: 0; }
+  table.comparison { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.85rem; }
+  table.comparison th, table.comparison td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: right; }
+  table.comparison th:first-child, table.comparison td:first-child { text-align: left; }
+  .variant-name { font-weight: 600; }
+  .variant-desc { font-weight: 400; font-size: 0.75rem; color: #888; max-width: 260px; }
+  .chart { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; }
+  .chart h3 { margin-top: 0; }
+  .bar { fill: var(--accent); }
+  .bar-label { font-size: 12px; fill: var(--fg); }
+  .bar-value { font-size: 12px; fill: var(--fg); }
+  .spotlight { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .spotlight-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .spotlight-card h4 { margin: 0 0 0.3rem 0; color: var(--accent); }
+  .spotlight-path { font-size: 0.8rem; color: #888; margin: 0 0 0.5rem 0; }
+  .spotlight-card ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; }
+  section { margin-bottom: 2.5rem; }
+</style>
+</head>
+<body>
+  <h1>RAG Failure-Mode Benchmark Report</h1>
+  <p class="subtitle">
+    Generated 2026-07-22T15:51:05.324691+00:00 &middot;
+    10 articles &middot;
+    40 questions &middot;
+    100% local inference via Ollama
+  </p>
+
+  <section>
+    <h2>Variant Comparison</h2>
+    
+    <table class="comparison">
+      <thead><tr><th>Variant</th><th>Exact Match</th><th>Token F1</th><th>Retrieval Hit Rate</th><th>MRR</th><th>Correct Abstention Rate</th><th>False Refusal Rate</th><th>Mean Latency (s)</th></tr></thead>
+      <tbody><tr><td class='variant-name'>baseline_naive<div class='variant-desc'>The broken tutorial baseline: oversized chunks, plain similarity search, no self-correction.</div></td><td>0.14</td><td>0.22</td><td>0.23</td><td>0.17</td><td>0.92</td><td>0.54</td><td>0.92</td></tr><tr><td class='variant-name'>fixed_chunking<div class='variant-desc'>Isolates the chunking fix: recursive splitting with overlap, everything else unchanged.</div></td><td>0.07</td><td>0.20</td><td>0.28</td><td>0.25</td><td>0.75</td><td>0.57</td><td>0.43</td></tr><tr><td class='variant-name'>hybrid_retrieval<div class='variant-desc'>Isolates the retrieval-noise / embedding-mismatch fix: BM25 + vector ensemble search.</div></td><td>0.29</td><td>0.49</td><td>0.75</td><td>0.34</td><td>0.50</td><td>0.21</td><td>0.72</td></tr><tr><td class='variant-name'>multi_query<div class='variant-desc'>Alternate embedding-mismatch fix: LLM query reformulation before retrieval.</div></td><td>0.14</td><td>0.24</td><td>0.35</td><td>0.05</td><td>0.83</td><td>0.54</td><td>2.45</td></tr><tr><td class='variant-name'>reranked<div class='variant-desc'>Isolates the context-overflow fix: hybrid retrieval narrowed by LLM relevance reranking before generation.</div></td><td>0.36</td><td>0.56</td><td>0.72</td><td>0.64</td><td>0.33</td><td>0.21</td><td>2.63</td></tr><tr><td class='variant-name'>agentic_full<div class='variant-desc'>Isolates the hallucination fix: adds the retrieve-grade-rewrite-retry loop with explicit abstention on top of the reranked pipeline.</div></td><td>0.39</td><td>0.57</td><td>0.65</td><td>0.59</td><td>0.67</td><td>0.21</td><td>5.16</td></tr></tbody>
+    </table>
+    
+  </section>
+
+  <section>
+    <h2>Failure Mode Spotlight</h2>
+    <p>Each card isolates one change from the course's "5 RAG failure modes" and shows its measured effect.</p>
+    <div class="spotlight">
+      
+            <div class="spotlight-card">
+              <h4>Bad Chunking</h4>
+              <p class="spotlight-path">baseline_naive &rarr; fixed_chunking</p>
+              <ul><li>Token F1: -0.02</li><li>Retrieval Hit Rate: +0.05</li></ul>
+            </div>
+            
+            <div class="spotlight-card">
+              <h4>Retrieval Noise</h4>
+              <p class="spotlight-path">fixed_chunking &rarr; hybrid_retrieval</p>
+              <ul><li>Retrieval Hit Rate: +0.47</li><li>MRR: +0.09</li></ul>
+            </div>
+            
+            <div class="spotlight-card">
+              <h4>Embedding Mismatch</h4>
+              <p class="spotlight-path">hybrid_retrieval &rarr; multi_query</p>
+              <ul><li>Retrieval Hit Rate: -0.40</li><li>MRR: -0.29</li></ul>
+            </div>
+            
+            <div class="spotlight-card">
+              <h4>Context Overflow</h4>
+              <p class="spotlight-path">hybrid_retrieval &rarr; reranked</p>
+              <ul><li>Token F1: +0.07</li><li>False Refusal Rate: +0.00</li></ul>
+            </div>
+            
+            <div class="spotlight-card">
+              <h4>Hallucination</h4>
+              <p class="spotlight-path">reranked &rarr; agentic_full</p>
+              <ul><li>Correct Abstention Rate: +0.33</li><li>Token F1: +0.01</li></ul>
+            </div>
+            
+    </div>
+  </section>
+
+  <section>
+    <h2>Metric Charts</h2>
+    
+    <div class="chart">
+      <h3>Exact Match</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="138.2" height="18" class="bar" /><text x="344.1818181818182" y="44" class="bar-value">0.14</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="69.1" height="18" class="bar" /><text x="275.0909090909091" y="72" class="bar-value">0.07</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="276.4" height="18" class="bar" /><text x="482.3636363636364" y="100" class="bar-value">0.29</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="138.2" height="18" class="bar" /><text x="344.1818181818182" y="128" class="bar-value">0.14</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="345.5" height="18" class="bar" /><text x="551.4545454545455" y="156" class="bar-value">0.36</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="380.0" height="18" class="bar" /><text x="586.0" y="184" class="bar-value">0.39</text>
+      </svg>
+    </div>
+    
+    <div class="chart">
+      <h3>Token F1</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="147.9" height="18" class="bar" /><text x="353.866263803328" y="44" class="bar-value">0.22</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="135.9" height="18" class="bar" /><text x="341.9013182236623" y="72" class="bar-value">0.20</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="326.9" height="18" class="bar" /><text x="532.9489931173546" y="100" class="bar-value">0.49</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="159.1" height="18" class="bar" /><text x="365.05180322306273" y="128" class="bar-value">0.24</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="372.1" height="18" class="bar" /><text x="578.1013684930513" y="156" class="bar-value">0.56</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="380.0" height="18" class="bar" /><text x="586.0" y="184" class="bar-value">0.57</text>
+      </svg>
+    </div>
+    
+    <div class="chart">
+      <h3>Retrieval Hit Rate</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="114.0" height="18" class="bar" /><text x="320.0" y="44" class="bar-value">0.23</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="139.3" height="18" class="bar" /><text x="345.33333333333337" y="72" class="bar-value">0.28</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="380.0" height="18" class="bar" /><text x="586.0" y="100" class="bar-value">0.75</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="177.3" height="18" class="bar" /><text x="383.3333333333333" y="128" class="bar-value">0.35</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="367.3" height="18" class="bar" /><text x="573.3333333333333" y="156" class="bar-value">0.72</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="329.3" height="18" class="bar" /><text x="535.3333333333334" y="184" class="bar-value">0.65</text>
+      </svg>
+    </div>
+    
+    <div class="chart">
+      <h3>MRR</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="103.6" height="18" class="bar" /><text x="309.6363636363636" y="44" class="bar-value">0.17</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="148.1" height="18" class="bar" /><text x="354.05194805194805" y="72" class="bar-value">0.25</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="200.3" height="18" class="bar" /><text x="406.25788497217064" y="100" class="bar-value">0.34</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="30.9" height="18" class="bar" /><text x="236.91872413300985" y="128" class="bar-value">0.05</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="380.0" height="18" class="bar" /><text x="586.0" y="156" class="bar-value">0.64</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="350.4" height="18" class="bar" /><text x="556.3896103896104" y="184" class="bar-value">0.59</text>
+      </svg>
+    </div>
+    
+    <div class="chart">
+      <h3>Correct Abstention Rate</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="380.0" height="18" class="bar" /><text x="586.0" y="44" class="bar-value">0.92</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="310.9" height="18" class="bar" /><text x="516.909090909091" y="72" class="bar-value">0.75</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="207.3" height="18" class="bar" /><text x="413.2727272727273" y="100" class="bar-value">0.50</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="345.5" height="18" class="bar" /><text x="551.4545454545455" y="128" class="bar-value">0.83</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="138.2" height="18" class="bar" /><text x="344.1818181818182" y="156" class="bar-value">0.33</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="276.4" height="18" class="bar" /><text x="482.3636363636364" y="184" class="bar-value">0.67</text>
+      </svg>
+    </div>
+    
+    <div class="chart">
+      <h3>False Refusal Rate</h3>
+      <svg viewBox="0 0 640 208" width="100%" height="208">
+        <text x="0" y="44" class="bar-label">baseline_naive</text><rect x="200" y="30" width="356.2" height="18" class="bar" /><text x="562.25" y="44" class="bar-value">0.54</text><text x="0" y="72" class="bar-label">fixed_chunking</text><rect x="200" y="58" width="380.0" height="18" class="bar" /><text x="586.0" y="72" class="bar-value">0.57</text><text x="0" y="100" class="bar-label">hybrid_retrieval</text><rect x="200" y="86" width="142.5" height="18" class="bar" /><text x="348.5" y="100" class="bar-value">0.21</text><text x="0" y="128" class="bar-label">multi_query</text><rect x="200" y="114" width="356.2" height="18" class="bar" /><text x="562.25" y="128" class="bar-value">0.54</text><text x="0" y="156" class="bar-label">reranked</text><rect x="200" y="142" width="142.5" height="18" class="bar" /><text x="348.5" y="156" class="bar-value">0.21</text><text x="0" y="184" class="bar-label">agentic_full</text><rect x="200" y="170" width="142.5" height="18" class="bar" /><text x="348.5" y="184" class="bar-value">0.21</text>
+      </svg>
+    </div>
+    
+  </section>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Each variant isolates one fix from the course's "5 RAG failure modes" so the
+# report can show, concretely, which change moved which metric.
+#
+# fields:
+#   chunking:    naive_large | recursive_overlap | small_precise
+#   retrieval:   similarity | hybrid | multi_query
+#   rerank:      none | llm_rerank
+#   generation:  plain | agentic
+#   k:           chunks to retrieve before optional reranking
+#   top_n:       chunks kept after reranking (ignored if rerank: none)
+#   max_retries: agentic retry budget (ignored if generation: plain)
+
+variants:
+  - name: baseline_naive
+    description: "The broken tutorial baseline: oversized chunks, plain similarity search, no self-correction."
+    chunking: naive_large
+    retrieval: similarity
+    rerank: none
+    generation: plain
+    k: 4
+
+  - name: fixed_chunking
+    description: "Isolates the chunking fix: recursive splitting with overlap, everything else unchanged."
+    chunking: recursive_overlap
+    retrieval: similarity
+    rerank: none
+    generation: plain
+    k: 4
+
+  - name: hybrid_retrieval
+    description: "Isolates the retrieval-noise / embedding-mismatch fix: BM25 + vector ensemble search."
+    chunking: recursive_overlap
+    retrieval: hybrid
+    rerank: none
+    generation: plain
+    k: 4
+
+  - name: multi_query
+    description: "Alternate embedding-mismatch fix: LLM query reformulation before retrieval."
+    chunking: recursive_overlap
+    retrieval: multi_query
+    rerank: none
+    generation: plain
+    k: 4
+
+  - name: reranked
+    description: "Isolates the context-overflow fix: hybrid retrieval narrowed by LLM relevance reranking before generation."
+    chunking: recursive_overlap
+    retrieval: hybrid
+    rerank: llm_rerank
+    generation: plain
+    k: 6
+    top_n: 3
+
+  - name: agentic_full
+    description: "Isolates the hallucination fix: adds the retrieve-grade-rewrite-retry loop with explicit abstention on top of the reranked pipeline."
+    chunking: recursive_overlap
+    retrieval: hybrid
+    rerank: llm_rerank
+    generation: agentic
+    k: 6
+    top_n: 3
+    max_retries: 2
